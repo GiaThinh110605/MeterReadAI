@@ -219,6 +219,41 @@ class AIService:
 
         return "", 0.0
 
+    @staticmethod
+    def _crop_and_deskew(img: np.ndarray, poly_pts: np.ndarray) -> Tuple[np.ndarray, List[int]]:
+        """Cắt vùng đa giác phủ trắng nền ngoài và tự động nắn thẳng nếu nghiêng >= 3 độ."""
+        h, w = img.shape[:2]
+        px, py, pbw, pbh = cv2.boundingRect(poly_pts)
+        px1, py1 = max(0, px), max(0, py)
+        px2, py2 = min(w, px + pbw), min(h, py + pbh)
+        bbox = [px1, py1, px2, py2]
+
+        mask = np.zeros((h, w), dtype=np.uint8)
+        cv2.fillPoly(mask, [poly_pts], 255)
+        masked_img = np.full_like(img, 255)
+        masked_img[mask == 255] = img[mask == 255]
+
+        rect = cv2.minAreaRect(poly_pts.astype(np.float32))
+        box = cv2.boxPoints(rect)
+        by_x = box[np.argsort(box[:, 0])]
+        tl, bl = by_x[:2][np.argsort(by_x[:2, 1])]
+        tr, br = by_x[2:][np.argsort(by_x[2:, 1])]
+
+        angle = abs(np.degrees(np.arctan2(tr[1] - tl[1], tr[0] - tl[0])))
+        if angle < 3.0:
+            return masked_img[py1:py2, px1:px2], bbox
+
+        dst_w = int(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+        dst_h = int(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+        if dst_w <= 0 or dst_h <= 0:
+            return masked_img[py1:py2, px1:px2], bbox
+
+        src = np.array([tl, tr, br, bl], dtype=np.float32)
+        dst = np.array([[0, 0], [dst_w - 1, 0], [dst_w - 1, dst_h - 1], [0, dst_h - 1]], dtype=np.float32)
+        matrix = cv2.getPerspectiveTransform(src, dst)
+        warped = cv2.warpPerspective(masked_img, matrix, (dst_w, dst_h), borderValue=(255, 255, 255))
+        return warped, bbox
+
     def predict(
         self,
         image_bytes: bytes,
@@ -258,23 +293,7 @@ class AIService:
                             seg = results[0].masks.xy[0]
                             poly_pts = seg.astype(np.int32)
                             polygon = [PolygonPoint(x=int(pt[0]), y=int(pt[1])) for pt in poly_pts]
-                            
-                            # 1. Cắt chính xác theo ranh giới đa giác (Polygon Masked Crop)
-                            mask = np.zeros((h, w), dtype=np.uint8)
-                            cv2.fillPoly(mask, [poly_pts], 255)
-                            
-                            # Giữ vùng bên trong đa giác, phủ trắng vùng ngoài để loại bỏ nhiễu cho OCR
-                            masked_img = np.full_like(img, 255)
-                            masked_img[mask == 255] = img[mask == 255]
-                            
-                            # Cắt sát vùng bao quanh đa giác
-                            px, py, pbw, pbh = cv2.boundingRect(poly_pts)
-                            px1, py1 = max(0, px), max(0, py)
-                            px2, py2 = min(w, px + pbw), min(h, py + pbh)
-                            cropped_img = masked_img[py1:py2, px1:px2]
-                            
-                            # Cập nhật bbox khớp với bounding rect của đa giác
-                            bbox = [px1, py1, px2, py2]
+                            cropped_img, bbox = self._crop_and_deskew(img, poly_pts)
                         else:
                             polygon = [
                                 PolygonPoint(x=bbox[0], y=bbox[1]),
