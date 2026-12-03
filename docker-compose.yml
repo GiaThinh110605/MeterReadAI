@@ -12,6 +12,7 @@ services:
       - ./backend/uploads:/app/uploads
       - ./backend/meter_read.db:/app/meter_read.db
       - ./models_baseline:/models_baseline:ro
+      - ./enhanced_model:/enhanced_model:ro
     environment:
       - DATABASE_URL=sqlite:////app/meter_read.db
       - SECRET_KEY=waterflow-meterreadai-secret-key-2025
