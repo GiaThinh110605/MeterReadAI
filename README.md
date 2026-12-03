@@ -10,6 +10,8 @@
 
 **MeterReadAI & WaterFlow** là giải pháp toàn diện kết hợp công nghệ **Thị giác Máy tính Hiện đại (Instance Segmentation & OCR)** với **Hệ thống Quản lý và Tính tiền nước tự động**. Dự án giải quyết trọn vẹn từ bài toán nhận diện tự động vùng mặt số và chỉ số đồng hồ nước thực tế tại Việt Nam đến quy trình vận hành tuyến đọc, lập hóa đơn bậc thang có bảo toàn snapshot minh bạch và cổng tra cứu dịch vụ cho khách hàng.
 
+- hugging face demo: https://huggingface.co/spaces/Thinh11062005/MeterReadAI
+
 - 🎨 **Nguyên mẫu UI hoàn chỉnh (Google Stitch)**: [https://stitch.withgoogle.com/projects/3346993615529581711](https://stitch.withgoogle.com/projects/3346993615529581711)
 - 🚀 **Mô hình cải tiến cốt lõi**: `c3k2stars` (YOLO11n-seg tích hợp StarNet C3k2_Star tại P3), `yolo11-distill` (Chưng cất tri thức từ YOLO11s-seg), `asymmetric-inner-ciou` & mô hình lai ghép `c3k2stars-asymmetric_inner_ciou` (Mask mAP50 kỷ lục 0.840)
 
