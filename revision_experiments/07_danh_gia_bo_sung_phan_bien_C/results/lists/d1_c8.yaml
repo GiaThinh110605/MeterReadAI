@@ -1,0 +1,5 @@
+train: /kaggle/working/bo_sung/lists/d1_c8.txt
+val: /kaggle/working/bo_sung/lists/d1_c8.txt
+test: /kaggle/working/bo_sung/lists/d1_c8.txt
+names:
+  0: reading_region

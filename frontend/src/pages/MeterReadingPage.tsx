@@ -35,6 +35,8 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
   // AI and Reading state
   const [currentImage, setCurrentImage] = useState<string>('');
   const [aiSequence, setAiSequence] = useState<string>('');
+  // Chỉ số AI đã đổi theo quy ước phần nguyên/phần thập phân của backend (vd 00322032 -> 322,032)
+  const [aiValue, setAiValue] = useState<number | null>(null);
   const [aiConfidence, setAiConfidence] = useState<number>(0);
   const [confirmedIndex, setConfirmedIndex] = useState<number>(0);
   const [correctionReason, setCorrectionReason] = useState<string>('');
@@ -103,10 +105,12 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
     if (meter.currentIndex !== null && meter.currentIndex !== undefined) {
       setConfirmedIndex(meter.currentIndex);
       setAiSequence(meter.currentIndex.toString().padStart(5, '0'));
+      setAiValue(meter.currentIndex);
       setCurrentImage(meter.imageUrl || '');
     } else {
       setConfirmedIndex(meter.previousIndex);
       setAiSequence('');
+      setAiValue(null);
       setCurrentImage('');
     }
     setAiConfidence(0);
@@ -122,6 +126,7 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
       const blob = await res.blob();
       const aiRes = await api.predictAI(selectedMeter?.id, blob);
       setAiSequence(aiRes.prediction.predictedSequence);
+      setAiValue(aiRes.prediction.numericalValue ?? null);
       if (aiRes.prediction.confidence > 0 && aiRes.prediction.predictedSequence) {
         setConfirmedIndex(aiRes.prediction.numericalValue ?? 0);
       }
@@ -147,6 +152,7 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
     try {
       const aiRes = await api.predictAI(selectedMeter?.id, file);
       setAiSequence(aiRes.prediction.predictedSequence);
+      setAiValue(aiRes.prediction.numericalValue ?? null);
       if (aiRes.prediction.confidence > 0 && aiRes.prediction.predictedSequence) {
         setConfirmedIndex(aiRes.prediction.numericalValue ?? 0);
       }
@@ -170,7 +176,9 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
     if (!selectedMeter) return;
     setIsSubmitting(true);
     try {
-      const isMod = confirmedIndex !== Number(aiSequence);
+      // Tiêu thụ vượt ngưỡng (thường do sai vị trí dấu thập phân) phải đi qua luồng chỉnh sửa có lý do, như backend yêu cầu
+      const isAbnormal = confirmedIndex - selectedMeter.previousIndex > 200;
+      const isMod = isAbnormal || (aiValue === null ? confirmedIndex !== Number(aiSequence) : Math.abs(confirmedIndex - aiValue) > 1e-9);
       await api.submitReading({
         meterId: selectedMeter.id,
         billingPeriod: '2025-04',
@@ -595,6 +603,7 @@ export const MeterReadingPage: React.FC<MeterReadingPageProps> = ({ routeId, onB
                 <AIRecognitionCard
                   previousIndex={selectedMeter.previousIndex}
                   aiPredictedSequence={aiSequence}
+                  aiValue={aiValue}
                   aiConfidence={aiConfidence}
                   confirmedIndex={confirmedIndex}
                   onChangeConfirmedIndex={setConfirmedIndex}

@@ -2,11 +2,21 @@ from datetime import datetime
 from typing import Optional
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
+from app.core.config import settings
+from app.services.ctc_decode import sequence_to_index
 from app.models.meter import WaterMeter
 from app.models.reading import MeterReading, MeterImage, AIRecognition, Abnormality
 from app.schemas.reading import ReadingCreateRequest, AbnormalityCreateRequest
 
 class ReadingService:
+
+    @staticmethod
+    def _ai_value(original: str, fallback: float) -> float:
+        if not original.replace('.', '', 1).isdigit():
+            return fallback
+        if '.' in original:
+            return float(original)
+        return sequence_to_index(original, settings.METER_INTEGER_DIGITS, settings.METER_DECIMAL_DIGITS)
 
     @staticmethod
     def record_reading(db: Session, request: ReadingCreateRequest) -> MeterReading:
@@ -42,6 +52,17 @@ class ReadingService:
                 )
 
         consumption = round(request.confirmedIndex - previous_index, 2)
+
+        # 3b. Tiêu thụ bất thường (thường do đọc sai vị trí dấu thập phân, vd 00322032 -> 322032):
+        # không cho chấp nhận thẳng kết quả AI, phải qua luồng chỉnh sửa có lý do.
+        if consumption > settings.MAX_CONSUMPTION_PER_PERIOD_M3 and not request.isModified:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Lượng tiêu thụ {consumption} m³ vượt ngưỡng {settings.MAX_CONSUMPTION_PER_PERIOD_M3} m³/kỳ. "
+                    f"Kiểm tra lại vị trí dấu thập phân; nếu chỉ số đúng, chọn chỉnh sửa và ghi lý do xác nhận."
+                )
+            )
         reading_status = "CORRECTED" if request.isModified else "CONFIRMED"
 
         # 4. Lưu bản ghi MeterReading
@@ -81,7 +102,7 @@ class ReadingService:
                 meter_id=meter.id,
                 image_id=image_record.id if image_record else None,
                 predicted_sequence=str(request.originalAIValue),  # Bảo toàn số 0 ở đầu
-                numerical_value=float(request.originalAIValue) if request.originalAIValue.replace('.', '', 1).isdigit() else request.confirmedIndex,
+                numerical_value=ReadingService._ai_value(request.originalAIValue, request.confirmedIndex),
                 detection_confidence=0.986,
                 recognition_confidence=0.986,
                 model_version="yolo11n-seg-crnn-v2.1",

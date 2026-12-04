@@ -1,0 +1,19 @@
+﻿mô hình,lọc,n,Box mAP50-95,Mask mAP50-95
+Mô hình cơ sở,đầy đủ,125,0.946,0.888
+Mô hình cơ sở,bỏ d≤8,122,0.948,0.888
+Mô hình cơ sở,bỏ d≤10,119,0.951,0.886
+C3k2_Star,đầy đủ,125,0.945,0.895
+C3k2_Star,bỏ d≤8,122,0.944,0.894
+C3k2_Star,bỏ d≤10,119,0.945,0.893
+Inner-CIoU,đầy đủ,125,0.925,0.886
+Inner-CIoU,bỏ d≤8,122,0.925,0.886
+Inner-CIoU,bỏ d≤10,119,0.927,0.886
+Inner-SIoU,đầy đủ,125,0.94,0.892
+Inner-SIoU,bỏ d≤8,122,0.939,0.892
+Inner-SIoU,bỏ d≤10,119,0.942,0.891
+Asymmetric Inner-CIoU,đầy đủ,125,0.945,0.892
+Asymmetric Inner-CIoU,bỏ d≤8,122,0.946,0.889
+Asymmetric Inner-CIoU,bỏ d≤10,119,0.947,0.887
+Star + Asymmetric,đầy đủ,125,0.935,0.885
+Star + Asymmetric,bỏ d≤8,122,0.934,0.883
+Star + Asymmetric,bỏ d≤10,119,0.936,0.882

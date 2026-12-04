@@ -1,0 +1,5 @@
+train: /kaggle/working/bo_sung/lists/VN_full32_0.txt
+val: /kaggle/working/bo_sung/lists/VN_full32_0.txt
+test: /kaggle/working/bo_sung/lists/VN_full32_0.txt
+names:
+  0: reading_region

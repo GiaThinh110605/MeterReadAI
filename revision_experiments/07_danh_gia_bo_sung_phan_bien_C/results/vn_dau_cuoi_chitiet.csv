@@ -1,0 +1,217 @@
+﻿seg,crnn,mode,image,ref,pred,detected,sa,cer,len_ok,run
+"COCO, học trên Việt Nam",old,mask,016,000001,,False,False,1.0,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,020,00285,3922,True,False,0.8,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,021,000027,00555,True,False,0.6666666666666666,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,064,056510,056519,True,False,0.16666666666666666,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,065,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,073,00003,06663,True,False,0.6,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,075,00000842,669,True,False,1.0,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,087,00842,44060,True,False,1.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,129,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,132,0000011,0000011,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,140,000940,000940,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,155,0001,0001,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,249,0000099,0000084,True,False,0.2857142857142857,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,334,00000,05004,True,False,0.4,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,346,00001,00001,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,387,0000517,00060281,True,False,0.5714285714285714,False,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,392,0000000,0666560,True,False,0.7142857142857143,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,415,000001,000001,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,435,0000008,0000002,True,False,0.14285714285714285,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,494,00284,32222,True,False,0.8,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,497,00863317,00043411,True,False,0.5,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,629,0000011,0000011,True,True,0.0,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",old,mask,631,00001,00000,True,False,0.2,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,016,000001,06467,True,False,0.8333333333333334,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,020,00285,302322,True,False,0.8,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,021,000027,555530,True,False,1.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,064,056510,056519,True,False,0.16666666666666666,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,065,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,073,00003,06663,True,False,0.6,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,075,00000842,0608,True,False,0.625,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,087,00842,04604,True,False,0.8,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,129,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,132,0000011,0000011,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,140,000940,000940,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,155,0001,0001,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,249,0000099,0000097,True,False,0.14285714285714285,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,334,00000,00063,True,False,0.4,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,346,00001,00001,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,387,0000517,00060281,True,False,0.5714285714285714,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,392,0000000,0665560,True,False,0.7142857142857143,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,415,000001,000001,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,435,0000008,0000001,True,False,0.14285714285714285,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,494,00284,392222,True,False,1.0,False,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,497,00863317,00043416,True,False,0.5,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,629,0000011,0000011,True,True,0.0,True,CRNN đang triển khai
+"D1, tinh chỉnh toàn mạng",old,mask,631,00001,00000,True,False,0.2,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,016,000001,64421,True,False,0.8333333333333334,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,020,00285,3022,True,False,0.6,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,021,000027,655520,True,False,0.8333333333333334,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,064,056510,056579,True,False,0.3333333333333333,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,065,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,073,00003,06663,True,False,0.6,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,075,00000842,046007,True,False,0.625,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,087,00842,044662,True,False,0.8,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,129,0009541,0009541,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,132,0000011,0000011,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,140,000940,000940,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,155,0001,0001,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,249,0000099,0000097,True,False,0.14285714285714285,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,334,00000,0664,True,False,0.8,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,346,00001,90001,True,False,0.2,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,387,0000517,0060311,True,False,0.42857142857142855,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,392,0000000,096660,True,False,0.7142857142857143,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,415,000001,000001,True,True,0.0,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,435,0000008,0000001,True,False,0.14285714285714285,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,494,00284,322,True,False,0.8,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,497,00863317,00063418,True,False,0.375,True,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,629,0000011,00000111,True,False,0.14285714285714285,False,CRNN đang triển khai
+"D1, đóng băng mô-đun 0–8",old,mask,631,00001,00000,True,False,0.2,True,CRNN đang triển khai
+"COCO, học trên Việt Nam",mo_rong,mask,016,000001,,False,False,1.0,False,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,020,00285,00041,True,False,0.6,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,021,000027,000029,True,False,0.16666666666666666,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,064,056510,056519,True,False,0.16666666666666666,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,065,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,073,00003,00044,True,False,0.4,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,075,00000842,002444,True,False,0.625,False,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,087,00842,00475,True,False,0.6,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,129,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,132,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,140,000940,000940,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,155,0001,0001,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,249,0000099,0000098,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,334,00000,00044,True,False,0.4,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,346,00001,00001,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,387,0000517,0000607,True,False,0.2857142857142857,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,392,0000000,0000000,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,415,000001,000001,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,435,0000008,0000002,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,494,00284,00041,True,False,0.6,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,497,00863317,00463442,True,False,0.5,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,629,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,mask,631,00001,00000,True,False,0.2,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,016,000001,000405,True,False,0.3333333333333333,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,020,00285,00131,True,False,0.6,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,021,000027,00020,True,False,0.3333333333333333,False,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,064,056510,056519,True,False,0.16666666666666666,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,065,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,073,00003,00044,True,False,0.4,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,075,00000842,00044,True,False,0.5,False,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,087,00842,00004,True,False,0.6,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,129,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,132,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,140,000940,000940,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,155,0001,0001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,249,0000099,0000098,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,334,00000,00244,True,False,0.6,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,346,00001,00001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,387,0000517,0000417,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,392,0000000,0000009,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,415,000001,000001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,435,0000008,0000008,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,494,00284,00041,True,False,0.6,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,497,00863317,00463449,True,False,0.5,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,629,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"D1, tinh chỉnh toàn mạng",mo_rong,mask,631,00001,00000,True,False,0.2,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,016,000001,00044,True,False,0.5,False,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,020,00285,00041,True,False,0.6,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,021,000027,000020,True,False,0.16666666666666666,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,064,056510,056519,True,False,0.16666666666666666,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,065,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,073,00003,00044,True,False,0.4,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,075,00000842,00044,True,False,0.5,False,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,087,00842,00444,True,False,0.4,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,129,0009541,0009541,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,132,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,134,000000,00000,True,False,0.16666666666666666,False,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,140,000940,000940,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,155,0001,0001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,249,0000099,0000098,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,334,00000,00044,True,False,0.4,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,346,00001,00001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,387,0000517,0000512,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,392,0000000,00000009,True,False,0.14285714285714285,False,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,415,000001,000001,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,435,0000008,0000009,True,False,0.14285714285714285,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,494,00284,00031,True,False,0.6,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,497,00863317,00463447,True,False,0.375,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,629,0000011,0000011,True,True,0.0,True,CRNN phiên mở rộng
+"D1, đóng băng mô-đun 0–8",mo_rong,mask,631,00001,00000,True,False,0.2,True,CRNN phiên mở rộng
+"COCO, học trên Việt Nam",mo_rong,rect,016,000001,,False,False,1.0,False,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,020,00285,00289,True,False,0.2,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,021,000027,000027,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,064,056510,056519,True,False,0.16666666666666666,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,065,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,073,00003,00003,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,075,00000842,00000048,True,False,0.25,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,087,00842,00842,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,129,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,132,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,134,000000,00000,True,False,0.16666666666666666,False,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,140,000940,000940,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,155,0001,0001,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,249,0000099,0000098,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,334,00000,000006,True,False,0.2,False,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,346,00001,00001,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,387,0000517,0000417,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,392,0000000,0000000,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,415,000001,000001,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,435,0000008,0000000,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,494,00284,0084,True,False,0.2,False,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,497,00863317,00463442,True,False,0.5,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,629,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"COCO, học trên Việt Nam",mo_rong,rect,631,00001,00000,True,False,0.2,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,016,000001,00001,True,False,0.16666666666666666,False,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,020,00285,00285,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,021,000027,000027,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,064,056510,05050,True,False,0.3333333333333333,False,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,065,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,073,00003,00003,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,075,00000842,00000048,True,False,0.25,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,087,00842,00843,True,False,0.2,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,129,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,132,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,134,000000,00000,True,False,0.16666666666666666,False,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,140,000940,000940,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,155,0001,0001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,249,0000099,0000098,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,334,00000,000006,True,False,0.2,False,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,346,00001,00001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,387,0000517,0000417,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,392,0000000,0090640,True,False,0.42857142857142855,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,415,000001,000001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,435,0000008,0000000,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,494,00284,00285,True,False,0.2,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,497,00863317,00093417,True,False,0.375,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,629,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"D1, tinh chỉnh toàn mạng",mo_rong,rect,631,00001,00000,True,False,0.2,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,016,000001,000001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,020,00285,00285,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,021,000027,000027,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,064,056510,056519,True,False,0.16666666666666666,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,065,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,073,00003,00003,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,075,00000842,0000001,True,False,0.375,False,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,087,00842,00844,True,False,0.2,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,129,0009541,0009541,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,132,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,134,000000,00000,True,False,0.16666666666666666,False,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,140,000940,000940,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,155,0001,0001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,249,0000099,0000069,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,334,00000,000006,True,False,0.2,False,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,346,00001,00001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,387,0000517,0000417,True,False,0.14285714285714285,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,392,0000000,0000000,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,415,000001,000001,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,435,0000008,0000008,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,494,00284,00284,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,497,00863317,000480433,True,False,0.75,False,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,629,0000011,0000011,True,True,0.0,True,Cấu hình chọn trên val
+"D1, đóng băng mô-đun 0–8",mo_rong,rect,631,00001,00000,True,False,0.2,True,Cấu hình chọn trên val

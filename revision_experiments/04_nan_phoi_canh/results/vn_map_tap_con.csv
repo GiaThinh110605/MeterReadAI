@@ -1,0 +1,10 @@
+﻿mô hình,lọc,n,Box mAP50-95,Mask mAP50-95
+"COCO, học trên Việt Nam",đầy đủ,24,0.747,0.691
+"COCO, học trên Việt Nam",bỏ d≤8,23,0.743,0.688
+"COCO, học trên Việt Nam",bỏ d≤10,21,0.741,0.671
+"D1, tinh chỉnh toàn mạng",đầy đủ,24,0.818,0.759
+"D1, tinh chỉnh toàn mạng",bỏ d≤8,23,0.819,0.766
+"D1, tinh chỉnh toàn mạng",bỏ d≤10,21,0.822,0.739
+"D1, đóng băng mô-đun 0–8",đầy đủ,24,0.812,0.749
+"D1, đóng băng mô-đun 0–8",bỏ d≤8,23,0.814,0.749
+"D1, đóng băng mô-đun 0–8",bỏ d≤10,21,0.791,0.753

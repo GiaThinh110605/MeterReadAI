@@ -11,6 +11,7 @@ from PIL import Image
 from torchvision import transforms
 from fastapi import HTTPException, status
 from app.core.config import settings
+from app.services.ctc_decode import greedy_path, fixed_length_path, sequence_to_index
 from app.schemas.ai import PolygonPoint, PredictionDetail, VisualizationDetail
 
 logger = logging.getLogger("uvicorn")
@@ -97,9 +98,10 @@ class AIService:
                 self.crnn_model = CRNN(imgH=32, nc=1, nclass=11, nh=256)
                 self.crnn_model.load_state_dict(checkpoint["model_state_dict"])
                 self.crnn_model.eval()
+                self.crnn_width = int(checkpoint.get("img_width", 100))
                 self.crnn_transform = transforms.Compose([
                     transforms.Grayscale(num_output_channels=1),
-                    transforms.Resize((32, 100)),
+                    transforms.Resize((32, self.crnn_width)),
                     transforms.ToTensor(),
                     transforms.Normalize((0.5,), (0.5,))
                 ])
@@ -146,20 +148,11 @@ class AIService:
     def _decode_tensor(self, tensor: torch.Tensor) -> Tuple[str, float]:
         with torch.no_grad():
             output = self.crnn_model(tensor)
-            pred = output.argmax(dim=2).permute(1, 0)
-            chars = []
-            previous = 10
-            for index in pred[0]:
-                idx = index.item()
-                if idx == 10:
-                    previous = idx
-                    continue
-                if idx == previous:
-                    continue
-                chars.append(str(idx))
-                previous = idx
-
-            seq = "".join(chars)
+            log_probs = output.log_softmax(2)[:, 0, :].cpu().numpy()
+            if settings.METER_FIXED_LENGTH > 0:
+                seq, _ = fixed_length_path(log_probs, settings.METER_FIXED_LENGTH)
+            else:
+                seq, _ = greedy_path(log_probs)
             if not seq:
                 return "", 0.0
 
@@ -196,17 +189,21 @@ class AIService:
                 if s2:
                     candidates.append((s2, c2))
 
-                # 3. Nếu vùng cắt dạng dọc (h > w * 1.2), kiểm tra xoay góc
+                # 3. Nếu vùng cắt dạng dọc (h > w * 1.2), thử xoay cả hai chiều
                 h, w = crop_bgr.shape[:2]
                 if h > w * 1.2:
-                    rot_ccw = cv2.rotate(gray, cv2.ROTATE_90_COUNTERCLOCKWISE)
-                    t3 = self.crnn_transform(Image.fromarray(rot_ccw)).unsqueeze(0)
-                    s3, c3 = self._decode_tensor(t3)
-                    if s3:
-                        candidates.append((s3, c3))
+                    for rot in (cv2.ROTATE_90_COUNTERCLOCKWISE, cv2.ROTATE_90_CLOCKWISE):
+                        t3 = self.crnn_transform(Image.fromarray(cv2.rotate(gray, rot))).unsqueeze(0)
+                        s3, c3 = self._decode_tensor(t3)
+                        if s3:
+                            candidates.append((s3, c3))
 
                 if candidates:
-                    candidates.sort(key=lambda x: (1 if 4 <= len(x[0]) <= 6 else 0, x[1]), reverse=True)
+                    if settings.METER_FIXED_LENGTH > 0:
+                        valid = {settings.METER_FIXED_LENGTH}
+                    else:
+                        valid = {4, 5, 6, settings.METER_INTEGER_DIGITS + settings.METER_DECIMAL_DIGITS}
+                    candidates.sort(key=lambda x: (1 if len(x[0]) in valid else 0, x[1]), reverse=True)
                     return candidates[0]
             except Exception:
                 pass
@@ -289,7 +286,8 @@ class AIService:
         
         predicted_seq = raw_seq
         try:
-            num_val = float(predicted_seq) if predicted_seq else 0.0
+            num_val = sequence_to_index(predicted_seq, settings.METER_INTEGER_DIGITS,
+                                        settings.METER_DECIMAL_DIGITS) if predicted_seq else 0.0
         except ValueError:
             predicted_seq = ""
             num_val = 0.0
