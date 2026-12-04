@@ -1,0 +1,6 @@
+path: /kaggle/input/datasets/lmgiathnh/dong-ho-nuoc-viet-nam/images_after_handle
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: reading_region

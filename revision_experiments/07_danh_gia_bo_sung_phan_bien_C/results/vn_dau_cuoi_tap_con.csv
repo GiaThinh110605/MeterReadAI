@@ -1,0 +1,19 @@
+﻿lọc,run,seg,n,Phát hiện,Đúng chuỗi (%),CI,CER (%),Đúng độ dài (%)
+bỏ d≤8,CRNN đang triển khai,"COCO, học trên Việt Nam",23,22,30.4,15.6–50.9,39.19,73.9
+bỏ d≤8,CRNN đang triển khai,"D1, tinh chỉnh toàn mạng",23,23,30.4,15.6–50.9,37.67,73.9
+bỏ d≤8,CRNN đang triển khai,"D1, đóng băng mô-đun 0–8",23,23,26.1,12.5–46.5,37.12,60.9
+bỏ d≤8,CRNN phiên mở rộng,"COCO, học trên Việt Nam",23,22,34.8,18.8–55.1,26.07,87.0
+bỏ d≤8,CRNN phiên mở rộng,"D1, tinh chỉnh toàn mạng",23,23,34.8,18.8–55.1,23.6,87.0
+bỏ d≤8,CRNN phiên mở rộng,"D1, đóng băng mô-đun 0–8",23,23,30.4,15.6–50.9,21.94,82.6
+bỏ d≤8,Cấu hình chọn trên val,"COCO, học trên Việt Nam",23,22,47.8,29.2–67.0,14.4,82.6
+bỏ d≤8,Cấu hình chọn trên val,"D1, tinh chỉnh toàn mạng",23,23,43.5,25.6–63.2,12.82,82.6
+bỏ d≤8,Cấu hình chọn trên val,"D1, đóng băng mô-đun 0–8",23,23,60.9,40.8–77.8,10.19,82.6
+bỏ d≤10,CRNN đang triển khai,"COCO, học trên Việt Nam",21,20,28.6,13.8–50.0,40.07,71.4
+bỏ d≤10,CRNN đang triển khai,"D1, tinh chỉnh toàn mạng",21,21,28.6,13.8–50.0,38.4,71.4
+bỏ d≤10,CRNN đang triển khai,"D1, đóng băng mô-đun 0–8",21,21,23.8,10.6–45.1,37.8,57.1
+bỏ d≤10,CRNN phiên mở rộng,"COCO, học trên Việt Nam",21,20,33.3,17.2–54.6,26.65,85.7
+bỏ d≤10,CRNN phiên mở rộng,"D1, tinh chỉnh toàn mạng",21,21,33.3,17.2–54.6,23.95,85.7
+bỏ d≤10,CRNN phiên mở rộng,"D1, đóng băng mô-đun 0–8",21,21,28.6,13.8–50.0,22.13,81.0
+bỏ d≤10,Cấu hình chọn trên val,"COCO, học trên Việt Nam",21,20,42.9,24.5–63.5,15.77,81.0
+bỏ d≤10,Cấu hình chọn trên val,"D1, tinh chỉnh toàn mạng",21,21,38.1,20.8–59.1,14.04,81.0
+bỏ d≤10,Cấu hình chọn trên val,"D1, đóng băng mô-đun 0–8",21,21,57.1,36.5–75.5,11.16,81.0

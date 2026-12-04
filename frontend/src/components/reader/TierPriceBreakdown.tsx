@@ -10,6 +10,7 @@ export const TierPriceBreakdown: React.FC<TierPriceBreakdownProps> = ({ tariffDa
   const vol1 = Math.min(10, Math.max(0, consumption));
   const vol2 = Math.min(10, Math.max(0, consumption - 10));
   const vol3 = Math.max(0, consumption - 20);
+  const fmtVol = (v: number) => v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
 
   // Formatting Vietnamese Dong
   const formatVND = (val: number) => new Intl.NumberFormat('vi-VN').format(Math.round(val)) + ' đ';
@@ -37,15 +38,15 @@ export const TierPriceBreakdown: React.FC<TierPriceBreakdownProps> = ({ tariffDa
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-medium text-slate-600">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-sky-700 shrink-0"></span>
-          <span>Bậc 1 (≤10 m³): <strong>{vol1} m³ × 6.700 đ</strong></span>
+          <span>Bậc 1 (≤10 m³): <strong>{fmtVol(vol1)} m³ × 6.700 đ</strong></span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
-          <span>Bậc 2 (10-20 m³): <strong>{vol2} m³ × 7.000 đ</strong></span>
+          <span>Bậc 2 (10-20 m³): <strong>{fmtVol(vol2)} m³ × 7.000 đ</strong></span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-sky-200 shrink-0"></span>
-          <span>Bậc 3 (&gt;20 m³): <strong>{vol3} m³</strong></span>
+          <span>Bậc 3 (&gt;20 m³): <strong>{fmtVol(vol3)} m³</strong></span>
         </div>
       </div>
     </div>
