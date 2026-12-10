@@ -483,32 +483,42 @@ Nhằm kiểm chứng khả năng ứng dụng thực tế tại Việt Nam, nh�
 
 ## 8. 🔬 Phân tích Lỗi Chuyên sâu (Error Analysis) & Động lực Cải tiến
 
-Nhóm đã sử dụng ma trận phân tích lỗi dự đoán (Prediction Error Matrix) chia lỗi thành 5 nhóm thành phần:
-- **Loc (Localization Error)**: Phát hiện đúng đối tượng nhưng sai lệch ranh giới tọa độ ($IoU < 0.5$).
-- **Bkg (Background Error)**: Dự đoán nhầm vùng nền (vỏ kim loại, viền cao su, mặt số đồng hồ) thành chữ số hoặc ngược lại.
-- **Miss (False Negative)**: Bỏ sót hoàn toàn đối tượng ground truth.
-- **Cls (Classification Error)**: Nhầm lẫn giữa các ký tự chữ số tương đồng (ví dụ: $0$ và $8$, $3$ và $8$, $1$ và $7$).
-- **Dupe (Duplicate Detection)**: Dự đoán trùng lặp cùng một chữ số do thuật toán NMS chưa lọc triệt để.
+Nhóm đã sử dụng công cụ phân tích lỗi **TIDE (`tidecv`)** để phân rã sụt giảm $\Delta\text{AP}$ thành **6 nhóm lỗi chính** cùng hai chỉ số tổng hợp `FalsePos` / `FalseNeg`:
+- **Loc (Localization Error)**: Phát hiện đúng đối tượng nhưng sai lệch ranh giới tọa độ ($0.1 \le IoU < 0.5$).
+- **Bkg (Background Error)**: Dự đoán nhầm vùng nền (vỏ kim loại, viền cao su, mặt số đồng hồ) thành đối tượng.
+- **Miss (Missed Ground Truth)**: Bỏ sót hoàn toàn đối tượng ground truth.
+- **Cls (Classification Error)**: Nhầm lẫn giữa các lớp đối tượng (hoặc chữ số tương đồng).
+- **Both (Cls + Loc Error)**: Sai đồng thời cả phân loại lẫn định vị tọa độ.
+- **Dupe (Duplicate Detection)**: Dự đoán trùng lặp cùng một đối tượng do NMS chưa lọc triệt để.
 
 <p align="center">
-  <img src="README_IMAGE/merge_analysis.png" width="48%" alt="Merge Dataset Error Analysis" />
-  <img src="README_IMAGE/ocr_water_meter_analysis.png" width="48%" alt="OCR Water Meter Error Analysis" />
+  <img src="README_IMAGE/merge_analysis.png" width="48%" alt="Merge Dataset TIDE Error Analysis" />
+  <img src="README_IMAGE/ocr_water_meter_analysis.png" width="48%" alt="OCR Water Meter TIDE Error Analysis" />
 </p>
 <p align="center">
-  <em>Hình 8: Phân tích lỗi trên <b>Merge Dataset (D1)</b> (trái) và <b>OCR Water Meter Dataset (D4)</b> (phải)</em>
+  <em>Hình 8: Phân tích lỗi TIDE trên <b>Merge Dataset (D1)</b> (trái) và <b>OCR Water Meter Dataset (D4)</b> (phải)</em>
 </p>
 
 <p align="center">
-  <img src="README_IMAGE/water_meter_analysis.png" width="48%" alt="Water Meter Error Analysis" />
-  <img src="README_IMAGE/word_wheel_water_meter_analysis.png" width="48%" alt="Word-Wheel Error Analysis" />
+  <img src="README_IMAGE/water_meter_analysis.png" width="48%" alt="Water Meter TIDE Error Analysis" />
+  <img src="README_IMAGE/word_wheel_water_meter_analysis.png" width="48%" alt="Word-Wheel TIDE Error Analysis" />
 </p>
 <p align="center">
-  <em>Hình 9: Phân tích lỗi trên <b>Water Meters Dataset (D3)</b> (trái) và <b>Word-Wheel Dataset (D2)</b> (phải)</em>
+  <em>Hình 9: Phân tích lỗi TIDE trên <b>Water Meters Dataset (D3)</b> (trái) và <b>Word-Wheel Dataset (D2)</b> (phải)</em>
 </p>
+
+#### 📊 Bảng Tổng hợp Phân rã Lỗi TIDE ($\Delta\text{AP}$ trên tập Test):
+
+| Bộ dữ liệu | `Cls` | `Loc` | `Both` | `Dupe` | `Bkg` | `Miss` | `FalsePos` | `FalseNeg` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **D1 — Merge Dataset** | 0.00 | **0.75** | 0.00 | 0.00 | 0.04 | 0.00 | 0.08 | **0.70** |
+| **D2 — Word-Wheel Water Meter** | 0.00 | **0.98** | 0.00 | 0.00 | 0.01 | 0.00 | 0.01 | **0.99** |
+| **D3 — Water Meters** | 0.00 | 0.00 | 0.00 | 0.00 | **0.02** | 0.00 | **0.02** | 0.00 |
+| **D4 — OCR Water Meter** | 0.00 | **5.18** | 0.00 | 0.00 | **0.77** | 0.00 | **3.26** | **2.56** |
 
 ### 💡 Phát hiện cốt lõi từ phân tích lỗi:
 1. **Trên Dataset OCR Water Meter (D4)**:
-   - **Lỗi Định vị (Loc) và Bỏ sót (Miss/FN)** chiếm tỷ trọng vượt trội. Các chữ số trên mặt đồng hồ có kích thước cực kỳ nhỏ (*micro-scale objects*), xếp thành một hàng ngang san sát nhau.
+   - **Lỗi Định vị (`Loc = 5.18`)** là nguyên nhân áp đảo gây mất $\text{AP}$, kéo theo **`FalsePos = 3.26`** và **`FalseNeg = 2.56`**, cùng lỗi nền **`Bkg = 0.77`**. Các chữ số trên mặt đồng hồ có kích thước cực kỳ nhỏ (*micro-scale objects*), xếp thành một hàng ngang san sát nhau.
    - Khi góc chụp bị nghiêng hoặc mặt kính bị chói lóa, các tầng tích chập thông thường dễ làm nhòe thông tin vị trí không gian giữa các chữ số liền kề.
 2. **Hạn chế của các cơ chế Attention truyền thống**:
    - Các cơ chế chú ý kênh truyền thống như **Squeeze-and-Excitation (SE)** nén toàn bộ không gian 2D thành một vector $1 \times 1 \times C$, vô tình làm **mất hoàn toàn tọa độ vị trí không gian** (spatial position).
