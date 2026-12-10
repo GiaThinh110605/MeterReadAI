@@ -856,4 +856,16 @@ Hệ thống được đóng gói cùng **Prometheus** (`9090`) và **Grafana** 
 | ![Grafana Confidence](README_IMAGE/grafana_confidence.jpg) | ![Grafana Latency p95](README_IMAGE/grafana_latency_p95.jpg) |
 | **`rec` (CRNN)** đạt `0,95–0,96`, trong khi **`det` (YOLO)** quanh `0,80` kéo `overall` về `~0,875` → điểm nghẽn chất lượng nằm ở khâu phát hiện vùng số. | **p95 `total ≈ 4,22s`** trùng khít đường **`yolo`**, còn **`crnn` chỉ `< 0,1s`** → điểm nghẽn độ trễ do *cold-start* ONNX Runtime lần đầu trên CPU (các ảnh sau ~`0,1–0,25s`), có thể khắc phục bằng *warm-up* khi khởi động server. |
 
+### 13.3. Grafana Dashboard Queries
+
+Import dashboard từ `grafana/dashboards/meterreadai.json` hoặc dùng các queries sau:
+
+| Panel | Query |
+|-------|-------|
+| Total AI Predictions | `sum(ai_predictions_total)` |
+| AI Latency (p95) | `histogram_quantile(0.95, sum(rate(ai_inference_duration_seconds_bucket[5m])) by (le, stage))` |
+| AI Confidence (p95) | `histogram_quantile(0.95, sum(rate(ai_prediction_confidence_bucket[5m])) by (le, stage))` |
+| Predictions by Status | `sum by (status) (rate(ai_predictions_total[5m]))` |
+| Reading Confirmations | `sum by (result) (reading_confirmations_total)` |
+
 
