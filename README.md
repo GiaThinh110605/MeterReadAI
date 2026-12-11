@@ -10,10 +10,14 @@
 
 **MeterReadAI & WaterFlow** là giải pháp toàn diện kết hợp công nghệ **Thị giác Máy tính Hiện đại (Instance Segmentation & OCR)** với **Hệ thống Quản lý và Tính tiền nước tự động**. Dự án giải quyết trọn vẹn từ bài toán nhận diện tự động vùng mặt số và chỉ số đồng hồ nước thực tế tại Việt Nam đến quy trình vận hành tuyến đọc, lập hóa đơn bậc thang có bảo toàn snapshot minh bạch và cổng tra cứu dịch vụ cho khách hàng.
 
-- hugging face demo: https://huggingface.co/spaces/Thinh11062005/MeterReadAI
+** Demo hugging face: https://huggingface.co/spaces/Thinh11062005/MeterReadAI
 
 - 🎨 **Nguyên mẫu UI hoàn chỉnh (Google Stitch)**: [https://stitch.withgoogle.com/projects/3346993615529581711](https://stitch.withgoogle.com/projects/3346993615529581711)
 - 🚀 **Mô hình cải tiến cốt lõi**: `c3k2stars` (YOLO11n-seg tích hợp StarNet C3k2_Star tại P3), `yolo11-distill` (Chưng cất tri thức từ YOLO11s-seg), `asymmetric-inner-ciou` & mô hình lai ghép `c3k2stars-asymmetric_inner_ciou` (Mask mAP50 kỷ lục 0.840)
+
+### 🔄 Quy trình Tổng thể Hệ thống (End-to-End Pipeline)
+
+![Quy trình xây dựng hệ thống MeterReadAI & WaterFlow](README_IMAGE/end_to_end_pipeline.png)
 
 ---
 
@@ -44,7 +48,8 @@
   - [9.5. Đánh giá Tổng kết & Định hướng Ứng dụng Thực tế](#95-đánh-giá-tổng-kết--định-hướng-ứng-dụng-thực-tế)
 - [10. 💻 Hướng dẫn Cài đặt & Huấn luyện Mô hình Cải tiến](#10--hướng-dẫn-cài-đặt--huấn-luyện-mô-hình-cải-tiến)
 - [11. 📝 Ghi chú & Tài nguyên](#11--ghi-chú--tài-nguyên)
-- [13. 🧪 Thực nghiệm bổ sung khi chỉnh sửa bài báo SSRC (12/2026)](#13--thực-nghiệm-bổ-sung-khi-chỉnh-sửa-bài-báo-ssrc-122026)
+- [12. 🚀 Hướng Dẫn Cài Đặt & Khởi Chạy (Quick Start)](#12--hướng-dẫn-cài-đặt--khởi-chạy-quick-start)
+- [13. 📈 Giám sát Mô hình AI trong Docker (Prometheus & Grafana)](#13--giám-sát-mô-hình-ai-trong-docker-prometheus--grafana)
 
 ---
 
@@ -480,32 +485,42 @@ Nhằm kiểm chứng khả năng ứng dụng thực tế tại Việt Nam, nh�
 
 ## 8. 🔬 Phân tích Lỗi Chuyên sâu (Error Analysis) & Động lực Cải tiến
 
-Nhóm đã sử dụng ma trận phân tích lỗi dự đoán (Prediction Error Matrix) chia lỗi thành 5 nhóm thành phần:
-- **Loc (Localization Error)**: Phát hiện đúng đối tượng nhưng sai lệch ranh giới tọa độ ($IoU < 0.5$).
-- **Bkg (Background Error)**: Dự đoán nhầm vùng nền (vỏ kim loại, viền cao su, mặt số đồng hồ) thành chữ số hoặc ngược lại.
-- **Miss (False Negative)**: Bỏ sót hoàn toàn đối tượng ground truth.
-- **Cls (Classification Error)**: Nhầm lẫn giữa các ký tự chữ số tương đồng (ví dụ: $0$ và $8$, $3$ và $8$, $1$ và $7$).
-- **Dupe (Duplicate Detection)**: Dự đoán trùng lặp cùng một chữ số do thuật toán NMS chưa lọc triệt để.
+Nhóm đã sử dụng công cụ phân tích lỗi **TIDE (`tidecv`)** để phân rã sụt giảm $\Delta\text{AP}$ thành **6 nhóm lỗi chính** cùng hai chỉ số tổng hợp `FalsePos` / `FalseNeg`:
+- **Loc (Localization Error)**: Phát hiện đúng đối tượng nhưng sai lệch ranh giới tọa độ ($0.1 \le IoU < 0.5$).
+- **Bkg (Background Error)**: Dự đoán nhầm vùng nền (vỏ kim loại, viền cao su, mặt số đồng hồ) thành đối tượng.
+- **Miss (Missed Ground Truth)**: Bỏ sót hoàn toàn đối tượng ground truth.
+- **Cls (Classification Error)**: Nhầm lẫn giữa các lớp đối tượng (hoặc chữ số tương đồng).
+- **Both (Cls + Loc Error)**: Sai đồng thời cả phân loại lẫn định vị tọa độ.
+- **Dupe (Duplicate Detection)**: Dự đoán trùng lặp cùng một đối tượng do NMS chưa lọc triệt để.
 
 <p align="center">
-  <img src="README_IMAGE/merge_analysis.png" width="48%" alt="Merge Dataset Error Analysis" />
-  <img src="README_IMAGE/ocr_water_meter_analysis.png" width="48%" alt="OCR Water Meter Error Analysis" />
+  <img src="README_IMAGE/merge_analysis.png" width="48%" alt="Merge Dataset TIDE Error Analysis" />
+  <img src="README_IMAGE/ocr_water_meter_analysis.png" width="48%" alt="OCR Water Meter TIDE Error Analysis" />
 </p>
 <p align="center">
-  <em>Hình 8: Phân tích lỗi trên <b>Merge Dataset (D1)</b> (trái) và <b>OCR Water Meter Dataset (D4)</b> (phải)</em>
+  <em>Hình 8: Phân tích lỗi TIDE trên <b>Merge Dataset (D1)</b> (trái) và <b>OCR Water Meter Dataset (D4)</b> (phải)</em>
 </p>
 
 <p align="center">
-  <img src="README_IMAGE/water_meter_analysis.png" width="48%" alt="Water Meter Error Analysis" />
-  <img src="README_IMAGE/word_wheel_water_meter_analysis.png" width="48%" alt="Word-Wheel Error Analysis" />
+  <img src="README_IMAGE/water_meter_analysis.png" width="48%" alt="Water Meter TIDE Error Analysis" />
+  <img src="README_IMAGE/word_wheel_water_meter_analysis.png" width="48%" alt="Word-Wheel TIDE Error Analysis" />
 </p>
 <p align="center">
-  <em>Hình 9: Phân tích lỗi trên <b>Water Meters Dataset (D3)</b> (trái) và <b>Word-Wheel Dataset (D2)</b> (phải)</em>
+  <em>Hình 9: Phân tích lỗi TIDE trên <b>Water Meters Dataset (D3)</b> (trái) và <b>Word-Wheel Dataset (D2)</b> (phải)</em>
 </p>
+
+#### 📊 Bảng Tổng hợp Phân rã Lỗi TIDE ($\Delta\text{AP}$ trên tập Test):
+
+| Bộ dữ liệu | `Cls` | `Loc` | `Both` | `Dupe` | `Bkg` | `Miss` | `FalsePos` | `FalseNeg` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **D1 — Merge Dataset** | 0.00 | **0.75** | 0.00 | 0.00 | 0.04 | 0.00 | 0.08 | **0.70** |
+| **D2 — Word-Wheel Water Meter** | 0.00 | **0.98** | 0.00 | 0.00 | 0.01 | 0.00 | 0.01 | **0.99** |
+| **D3 — Water Meters** | 0.00 | 0.00 | 0.00 | 0.00 | **0.02** | 0.00 | **0.02** | 0.00 |
+| **D4 — OCR Water Meter** | 0.00 | **5.18** | 0.00 | 0.00 | **0.77** | 0.00 | **3.26** | **2.56** |
 
 ### 💡 Phát hiện cốt lõi từ phân tích lỗi:
 1. **Trên Dataset OCR Water Meter (D4)**:
-   - **Lỗi Định vị (Loc) và Bỏ sót (Miss/FN)** chiếm tỷ trọng vượt trội. Các chữ số trên mặt đồng hồ có kích thước cực kỳ nhỏ (*micro-scale objects*), xếp thành một hàng ngang san sát nhau.
+   - **Lỗi Định vị (`Loc = 5.18`)** là nguyên nhân áp đảo gây mất $\text{AP}$, kéo theo **`FalsePos = 3.26`** và **`FalseNeg = 2.56`**, cùng lỗi nền **`Bkg = 0.77`**. Các chữ số trên mặt đồng hồ có kích thước cực kỳ nhỏ (*micro-scale objects*), xếp thành một hàng ngang san sát nhau.
    - Khi góc chụp bị nghiêng hoặc mặt kính bị chói lóa, các tầng tích chập thông thường dễ làm nhòe thông tin vị trí không gian giữa các chữ số liền kề.
 2. **Hạn chế của các cơ chế Attention truyền thống**:
    - Các cơ chế chú ý kênh truyền thống như **Squeeze-and-Excitation (SE)** nén toàn bộ không gian 2D thành một vector $1 \times 1 \times C$, vô tình làm **mất hoàn toàn tọa độ vị trí không gian** (spatial position).
@@ -610,8 +625,18 @@ Nhóm đã nghiên cứu và triển khai **5 giải pháp cải tiến chuyên 
 - **Tác dụng**: Sự cộng hưởng giữa khả năng ánh xạ không gian vô hạn chiều của phép nhân sao $\star$ (tách các nét số dính nhau) cùng cơ chế hộp phụ trợ bất đối xứng (ôm sát dáng chữ nhật đứng của ký tự và chữ nhật ngang của mặt số) giúp mô hình lập **kỷ lục Mask mAP50 đạt 0.840** trên tập ký tự nhỏ D4 (vượt trội hơn cả Baseline $0.827$ và C3k2_Star đơn lẻ $0.832$), đồng thời đạt tốc độ suy luận cực nhanh **112.03 – 128.40 FPS**.
 
 #### 6. Knowledge Distillation — Chưng cất Tri thức từ YOLO11s-seg sang YOLO11n-seg
-- **Nguyên lý**: Sử dụng mạng giáo viên `yolo11s-seg` (9.4M params) hướng dẫn mạng học sinh nhẹ `yolo11n-seg` (2.85M params) thông qua phân bố soft-labels và hàm mất mát chưng cất tri thức.
-- **Tác dụng**: Khắc phục giới hạn dung lượng của mạng Nano trên tập ký tự chữ số nhỏ D4, nâng **Mask mAP50 lên 0.834 (+0.7%)**, **F1-Score đạt 0.9723** và tăng Recall toàn diện (Box R 0.977, Mask R 0.882) với kích thước mô hình siêu nhẹ (~2.85M params) và tốc độ trên 104 FPS trên GPU Tesla T4.
+- **Nguyên lý & Cơ chế hoạt động ([Ultralytics Knowledge Distillation](https://docs.ultralytics.com/guides/knowledge-distillation#how-it-works))**:
+  1. **Teacher đóng băng (`eval`):** Mạng giáo viên (`yolo11s-seg`, 9.4M params) giữ nguyên ở chế độ `eval` và chạy suy luận trên từng batch ảnh.
+  2. **Trích xuất đặc trưng tại Neck:** Thu nhận feature map từ cả Teacher và Student tại **3 tầng neck** đầu vào của đầu Detect/Segment.
+  3. **Projector (`1×1 Conv + ReLU`):** Dùng khối chiếu gồm 2 lớp tích chập `1×1` kèm ReLU để căn chỉnh số kênh đặc trưng của Student khớp với Teacher.
+  4. **Score-weighted L2 Loss:** So sánh đặc trưng Student (sau chiếu) với Teacher bằng mất mát L2, có trọng số theo **độ tin cậy phân lớp của Teacher**.
+  5. **Tổng hợp & Cập nhật:** Cộng hàm mất mát chưng cất vào task loss chuẩn theo trọng số `dis` ($\mathcal{L}_{total} = \mathcal{L}_{task} + dis \cdot \mathcal{L}_{distill}$) để cập nhật đồng thời **Student** (`yolo11n-seg`, 2.85M params) và **Projector**.
+
+| Kiến trúc Teacher – Student | Luồng tính Loss & Cập nhật (How It Works) |
+| :---: | :---: |
+| ![Knowledge Distillation Teacher Student](README_IMAGE/kd_teacher_student.png) | ![Knowledge Distillation How It Works](README_IMAGE/kd_how_it_works.png) |
+
+- **Tác dụng thực nghiệm**: Khắc phục giới hạn dung lượng của mạng Nano trên tập ký tự chữ số nhỏ D4, nâng **Mask mAP50 lên 0.834 (+0.7%)**, **F1-Score đạt 0.9723** và tăng Recall toàn diện (Box R 0.977, Mask R 0.882) với kích thước mô hình siêu nhẹ (~2.85M params) và tốc độ trên 104 FPS trên GPU Tesla T4.
 
 ---
 
@@ -625,9 +650,10 @@ Kết quả đánh giá độc lập trên tập kiểm thử (Test Split) với
 | **YOLO11n-seg (Baseline)** | 114 | 2.83M | 9.6 | 0.985 | **0.578** | 0.827 | **0.311** | 0.9699 | 9.20 ms | 108.67 |
 | **C3k2_Star (Cải tiến)** | 120 | 2.85M | 9.7 | 0.984 | 0.571 | 0.832 | 0.306 | 0.9675 | 9.56 ms | 104.55 |
 | **Inner-CIoU (Cải tiến)** | 114 | 2.85M | 9.7 | 0.984 | 0.572 | 0.830 | 0.308 | 0.9689 | 8.78 ms | 113.85 |
+| **Inner-SIoU (Cải tiến)** | 114 | 2.85M | 9.7 | 0.980 | 0.571 | **0.837** 🥈 | **0.311** | 0.9696 | 8.93 ms | 112.04 |
 | **Asymmetric Inner-CIoU** | 114 | 2.85M | 9.7 | 0.984 | **0.576** | 0.833 | **0.307** | 0.9691 | **8.65 ms** | **115.59** |
 | **C3k2_Star + Asym Inner-CIoU** ⭐️ | 120 | 2.85M | 9.7 | 0.983 | 0.573 | **0.840** 🏆 | 0.306 | 0.9677 | 8.93 ms | 112.03 |
-| **YOLO11n-seg-distill (Cải tiến)** | 114 | 2.85M | 9.7 | **0.986** | 0.568 | **0.834** 🥈 | 0.304 | **0.9723** 🏆 | 9.57 ms | 104.47 |
+| **YOLO11n-seg-distill (Cải tiến)** | 114 | 2.85M | 9.7 | **0.986** | 0.568 | 0.834 | 0.304 | **0.9723** 🏆 | 9.57 ms | 104.47 |
 
 #### 2. Trên tập Water Meters (D3 — 125 ảnh test vùng mặt số đồng hồ):
 | Mô hình | Layers | Params | GFLOPs | Box mAP50 | Box mAP50-95 | Mask mAP50 | Mask mAP50-95 | F1-Score | Latency (ms) | FPS (T4) |
@@ -780,6 +806,8 @@ docker compose up --build
 ```
 - **Frontend UI (Nhân viên tác nghiệp)**: [http://localhost:3000](http://localhost:3000)
 - **Backend API Docs (Swagger UI)**: [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)
+- **Prometheus (Thu thập Metrics)**: [http://localhost:9090](http://localhost:9090)
+- **Grafana (Dashboard Giám sát)**: [http://localhost:9000](http://localhost:9000) *(tài khoản mặc định: `admin` / `admin`)*
 
 ### Cách 2: Khởi chạy thủ công từng phần
 
@@ -810,15 +838,36 @@ Chi tiết từng bước cấu hình Production, Socket Gunicorn, Reverse Proxy
 python3 -m pytest backend/tests -v
 ```
 
-
 ---
 
-## 13. 🧪 Thực nghiệm bổ sung khi chỉnh sửa bài báo SSRC (12/2026)
+## 13. 📈 Giám sát Mô hình AI trong Docker (Prometheus & Grafana)
 
-Các notebook đã chạy kèm output và file kết quả của những thực nghiệm làm thêm theo góp ý phản biện nằm trong [`revision_experiments/`](revision_experiments): huấn luyện lại CRNN sau khi sửa lỗi mất mát xác thực, khảo sát độ nhạy r_w, r_h trên D3, đánh giá đầu cuối trên 125 ảnh test D3 và 24 ảnh test Việt Nam, nắn phối cảnh vùng cắt, kiểm tra ảnh gần trùng bằng pHash và chấm lại D1 khi bỏ ảnh D4. Bảng tóm tắt kết quả và vị trí tương ứng trong bài nằm ở [`revision_experiments/README.md`](revision_experiments/README.md).
+Hệ thống được đóng gói cùng **Prometheus** (`9090`) và **Grafana** (`9000`) trong `docker-compose.yml` để theo dõi trực tiếp sức khỏe API và hiệu năng pipeline **YOLO11-seg (ONNX) + CRNN (CPU)** qua endpoint `/metrics` (`prometheus-fastapi-instrumentator` + `backend/app/core/metrics.py`).
 
-**Thay đổi ở ứng dụng:**
-- **Quy ước chỉ số 5 + 3 chữ số:** backend đổi chuỗi CRNN đọc được (ví dụ `00322032`) thành chỉ số m³ có phần thập phân (`322,032 m³`) thay vì đọc cả chuỗi như số nguyên. Số chữ số phần nguyên và phần thập phân là tham số chung `METER_INTEGER_DIGITS`, `METER_DECIMAL_DIGITS` trong `backend/app/core/config.py`, chưa gắn với từng loại đồng hồ.
-- **Khâu đọc trong backend:** sau bước CLAHE sẵn có, thêm bước xoay 90 độ theo hai chiều khi vùng cắt đứng và chọn chuỗi theo độ dài hợp lệ rồi theo độ tin cậy (`backend/app/services/ctc_decode.py`, `ai_service.py`).
-- **Kiểm tra lượng tiêu thụ:** khi lượng tiêu thụ vượt `MAX_CONSUMPTION_PER_PERIOD_M3` (200 m³/kỳ), giao diện hiện cảnh báo và backend chỉ nhận chỉ số qua luồng chỉnh sửa có ghi lý do; giao diện ghi số hiển thị dấu phẩy ngăn phần nguyên và phần thập phân. Kiểm thử ở `backend/tests/test_meter_convention.py`.
-- **Checkpoint CRNN:** `models_baseline/crnn_after_aug/best_model.pth` được thay bằng bản huấn luyện lại (SA 89,96%, CER 3,71% trên 2.669 ảnh test).
+### 13.1. Lưu lượng HTTP & Trạng thái suy luận (`ai_predictions_total`)
+
+| Prometheus (`:9090`) — `http_requests_total` | Grafana (`:9000`) — `ai_predictions_total` |
+| :---: | :---: |
+| ![Prometheus HTTP Requests](README_IMAGE/prometheus_http_requests.png) | ![Grafana Predictions Total](README_IMAGE/grafana_predictions_total.png) |
+| Scrape `/metrics` mỗi `15s` qua mạng nội bộ Docker (`backend:8000`), ghi nhận request tới `/api/v1/ai/predict` và `/api/v1/tariffs/calculate` với `status="2xx"`. | Cả **4/4** lượt suy luận đạt `status="success"` (`0` ca `empty_crop`, `empty_ocr`, `error`), xác nhận pipeline chạy ổn định trong container. |
+
+### 13.2. Độ tin cậy & Phân tích Bottleneck Độ trễ (CPU)
+
+| Grafana — Độ tin cậy (`det` / `rec` / `overall`) | Grafana — Độ trễ p95 (`yolo` / `crnn` / `total`) |
+| :---: | :---: |
+| ![Grafana Confidence](README_IMAGE/grafana_confidence.jpg) | ![Grafana Latency p95](README_IMAGE/grafana_latency_p95.jpg) |
+| **`rec` (CRNN)** đạt `0,95–0,96`, trong khi **`det` (YOLO)** quanh `0,80` kéo `overall` về `~0,875` → điểm nghẽn chất lượng nằm ở khâu phát hiện vùng số. | **p95 `total ≈ 4,22s`** trùng khít đường **`yolo`**, còn **`crnn` chỉ `< 0,1s`** → điểm nghẽn độ trễ do *cold-start* ONNX Runtime lần đầu trên CPU (các ảnh sau ~`0,1–0,25s`), có thể khắc phục bằng *warm-up* khi khởi động server. |
+
+### 13.3. Grafana Dashboard Queries
+
+Import dashboard từ `grafana/dashboards/meterreadai.json` hoặc dùng các queries sau:
+
+| Panel | Query |
+|-------|-------|
+| Total AI Predictions | `sum(ai_predictions_total)` |
+| AI Latency (p95) | `histogram_quantile(0.95, sum(rate(ai_inference_duration_seconds_bucket[5m])) by (le, stage))` |
+| AI Confidence (p95) | `histogram_quantile(0.95, sum(rate(ai_prediction_confidence_bucket[5m])) by (le, stage))` |
+| Predictions by Status | `sum by (status) (rate(ai_predictions_total[5m]))` |
+| Reading Confirmations | `sum by (result) (reading_confirmations_total)` |
+
+

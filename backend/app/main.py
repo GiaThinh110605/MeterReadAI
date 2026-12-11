@@ -1,10 +1,13 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.core.config import settings
 from app.api.v1.api_router import api_router
 from app.seeds.seed_data import seed_database
+from prometheus_fastapi_instrumentator import Instrumentator
+from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -44,6 +47,13 @@ def root():
         "docs": f"{settings.API_V1_STR}/docs",
         "status": "online"
     }
+
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+Instrumentator().instrument(app).expose(app)
+
 
 if __name__ == "__main__":
     import uvicorn

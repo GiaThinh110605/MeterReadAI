@@ -13,6 +13,12 @@ from fastapi import HTTPException, status
 from app.core.config import settings
 from app.services.ctc_decode import greedy_path, fixed_length_path, sequence_to_index
 from app.schemas.ai import PolygonPoint, PredictionDetail, VisualizationDetail
+from app.core.metrics import (
+    AI_PREDICTIONS_TOTAL,
+    AI_LATENCY,
+    AI_CONFIDENCE,
+    AI_IN_PROGRESS,
+)
 
 logger = logging.getLogger("uvicorn")
 
@@ -210,6 +216,41 @@ class AIService:
 
         return "", 0.0
 
+    @staticmethod
+    def _crop_and_deskew(img: np.ndarray, poly_pts: np.ndarray) -> Tuple[np.ndarray, List[int]]:
+        """Cắt vùng đa giác phủ trắng nền ngoài và tự động nắn thẳng nếu nghiêng >= 3 độ."""
+        h, w = img.shape[:2]
+        px, py, pbw, pbh = cv2.boundingRect(poly_pts)
+        px1, py1 = max(0, px), max(0, py)
+        px2, py2 = min(w, px + pbw), min(h, py + pbh)
+        bbox = [px1, py1, px2, py2]
+
+        mask = np.zeros((h, w), dtype=np.uint8)
+        cv2.fillPoly(mask, [poly_pts], 255)
+        masked_img = np.full_like(img, 255)
+        masked_img[mask == 255] = img[mask == 255]
+
+        rect = cv2.minAreaRect(poly_pts.astype(np.float32))
+        box = cv2.boxPoints(rect)
+        by_x = box[np.argsort(box[:, 0])]
+        tl, bl = by_x[:2][np.argsort(by_x[:2, 1])]
+        tr, br = by_x[2:][np.argsort(by_x[2:, 1])]
+
+        angle = abs(np.degrees(np.arctan2(tr[1] - tl[1], tr[0] - tl[0])))
+        if angle < 3.0:
+            return masked_img[py1:py2, px1:px2], bbox
+
+        dst_w = int(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+        dst_h = int(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+        if dst_w <= 0 or dst_h <= 0:
+            return masked_img[py1:py2, px1:px2], bbox
+
+        src = np.array([tl, tr, br, bl], dtype=np.float32)
+        dst = np.array([[0, 0], [dst_w - 1, 0], [dst_w - 1, dst_h - 1], [0, dst_h - 1]], dtype=np.float32)
+        matrix = cv2.getPerspectiveTransform(src, dst)
+        warped = cv2.warpPerspective(masked_img, matrix, (dst_w, dst_h), borderValue=(255, 255, 255))
+        return warped, bbox
+
     def predict(
         self,
         image_bytes: bytes,
@@ -232,57 +273,45 @@ class AIService:
         polygon = []
         cropped_img = None
         det_conf = 0.0
+        yolo_error = False
 
-        if self.yolo_model is not None:
-            try:
-                results = self.yolo_model(img, conf=0.25, verbose=False)
-                if len(results) > 0 and len(results[0].boxes) > 0:
-                    box = results[0].boxes[0]
-                    det_conf = round(float(box.conf[0].item()), 3)
-                    x1, y1, x2, y2 = [int(v.item()) for v in box.xyxy[0]]
-                    bbox = [max(0, x1), max(0, y1), min(w, x2), min(h, y2)]
-                    
-                    if results[0].masks is not None and len(results[0].masks) > 0 and len(results[0].masks.xy[0]) >= 3:
-                        seg = results[0].masks.xy[0]
-                        poly_pts = seg.astype(np.int32)
-                        polygon = [PolygonPoint(x=int(pt[0]), y=int(pt[1])) for pt in poly_pts]
+        with AI_IN_PROGRESS.track_inprogress(), AI_LATENCY.labels(stage="total").time():
+            if self.yolo_model is not None:
+                try:
+                    with AI_LATENCY.labels(stage="yolo").time():
+                        results = self.yolo_model(img, conf=0.25, verbose=False)
+                    if len(results) > 0 and len(results[0].boxes) > 0:
+                        box = results[0].boxes[0]
+                        det_conf = round(float(box.conf[0].item()), 3)
+                        x1, y1, x2, y2 = [int(v.item()) for v in box.xyxy[0]]
+                        bbox = [max(0, x1), max(0, y1), min(w, x2), min(h, y2)]
                         
-                        # 1. Cắt chính xác theo ranh giới đa giác (Polygon Masked Crop)
-                        mask = np.zeros((h, w), dtype=np.uint8)
-                        cv2.fillPoly(mask, [poly_pts], 255)
-                        
-                        # Giữ vùng bên trong đa giác, phủ trắng vùng ngoài để loại bỏ nhiễu cho OCR
-                        masked_img = np.full_like(img, 255)
-                        masked_img[mask == 255] = img[mask == 255]
-                        
-                        # Cắt sát vùng bao quanh đa giác
-                        px, py, pbw, pbh = cv2.boundingRect(poly_pts)
-                        px1, py1 = max(0, px), max(0, py)
-                        px2, py2 = min(w, px + pbw), min(h, py + pbh)
-                        cropped_img = masked_img[py1:py2, px1:px2]
-                        
-                        # Cập nhật bbox khớp với bounding rect của đa giác
-                        bbox = [px1, py1, px2, py2]
-                    else:
-                        polygon = [
-                            PolygonPoint(x=bbox[0], y=bbox[1]),
-                            PolygonPoint(x=bbox[2], y=bbox[1]),
-                            PolygonPoint(x=bbox[2], y=bbox[3]),
-                            PolygonPoint(x=bbox[0], y=bbox[3]),
-                        ]
-                        cropped_img = img[bbox[1]:bbox[3], bbox[0]:bbox[2]]
-            except Exception:
-                pass
+                        if results[0].masks is not None and len(results[0].masks) > 0 and len(results[0].masks.xy[0]) >= 3:
+                            seg = results[0].masks.xy[0]
+                            poly_pts = seg.astype(np.int32)
+                            polygon = [PolygonPoint(x=int(pt[0]), y=int(pt[1])) for pt in poly_pts]
+                            cropped_img, bbox = self._crop_and_deskew(img, poly_pts)
+                        else:
+                            polygon = [
+                                PolygonPoint(x=bbox[0], y=bbox[1]),
+                                PolygonPoint(x=bbox[2], y=bbox[1]),
+                                PolygonPoint(x=bbox[2], y=bbox[3]),
+                                PolygonPoint(x=bbox[0], y=bbox[3]),
+                            ]
+                            cropped_img = img[bbox[1]:bbox[3], bbox[0]:bbox[2]]
+                except Exception:
+                    yolo_error = True
 
-        if cropped_img is None or cropped_img.size == 0 or len(bbox) == 0:
-            bbox = []
-            polygon = []
-            det_conf = 0.0
-            raw_seq = ""
-            rec_conf = 0.0
-        else:
-            cv2.imwrite(str(crop_path), cropped_img)
-            raw_seq, rec_conf = self._ocr_crop(cropped_img)
+            if cropped_img is None or cropped_img.size == 0 or len(bbox) == 0:
+                bbox = []
+                polygon = []
+                det_conf = 0.0
+                raw_seq = ""
+                rec_conf = 0.0
+            else:
+                cv2.imwrite(str(crop_path), cropped_img)
+                with AI_LATENCY.labels(stage="crnn").time():
+                    raw_seq, rec_conf = self._ocr_crop(cropped_img)
         
         predicted_seq = raw_seq
         try:
@@ -320,5 +349,23 @@ class AIService:
             imageWidth=w,
             imageHeight=h
         )
+
+        if yolo_error:
+            pred_status = "error"
+        elif cropped_img is None or cropped_img.size == 0 or len(bbox) == 0:
+            pred_status = "empty_crop"
+        elif not predicted_seq:
+            pred_status = "empty_ocr"
+        else:
+            pred_status = "success"
+
+        AI_PREDICTIONS_TOTAL.labels(
+            status=pred_status,
+            model_version="yolo11n-seg-crnn-v2.1"
+        ).inc()
+        AI_CONFIDENCE.labels(stage="det").observe(det_conf)
+        AI_CONFIDENCE.labels(stage="rec").observe(rec_conf)
+        AI_CONFIDENCE.labels(stage="overall").observe(overall_conf)
+
 
         return prediction, visualization, raw_url, crop_url
