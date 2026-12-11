@@ -10,6 +10,16 @@
 
 **MeterReadAI & WaterFlow** là giải pháp toàn diện kết hợp công nghệ **Thị giác Máy tính Hiện đại (Instance Segmentation & OCR)** với **Hệ thống Quản lý và Tính tiền nước tự động**. Dự án giải quyết trọn vẹn từ bài toán nhận diện tự động vùng mặt số và chỉ số đồng hồ nước thực tế tại Việt Nam đến quy trình vận hành tuyến đọc, lập hóa đơn bậc thang có bảo toàn snapshot minh bạch và cổng tra cứu dịch vụ cho khách hàng.
 
+### 📄 Bài báo khoa học SSRC 2026
+
+Bài báo khoa học **"MeterReadAI: Phân đoạn vùng số và nhận dạng chỉ số đồng hồ nước bằng YOLO và CRNN"** đã được xuất bản trên **Tạp chí Khoa học Sinh viên Quốc tế về Công nghệ Thông tin và Truyền thông (SSRC)** - Tập 2 Số 2 (2026), Khoa Công nghệ thông tin - Đại học Công nghiệp TP.HCM.
+
+![Bài báo SSRC](README_IMAGE/giai_ssrc.png)
+
+- 📄 Bài báo: [https://ssrc.fit.iuh.edu.vn/conf/article/view/500](https://ssrc.fit.iuh.edu.vn/conf/article/view/500)
+- 📚 Chuyên mục: Khoa học máy tính và Khoa học dữ liệu
+- 👥 Tác giả: Nguyễn Lê Nguyên Khánh, Lâm Gia Thịnh, Trần Quang Hưng, Huỳnh Quốc Anh, Phạm Đăng Khoa, Võ Nguyên Bảo Duy, Nguyễn Ngô Công Hùng, Lê Thị Vĩnh Thanh
+
 ** Demo hugging face: https://huggingface.co/spaces/Thinh11062005/MeterReadAI
 
 - 🎨 **Nguyên mẫu UI hoàn chỉnh (Google Stitch)**: [https://stitch.withgoogle.com/projects/3346993615529581711](https://stitch.withgoogle.com/projects/3346993615529581711)
