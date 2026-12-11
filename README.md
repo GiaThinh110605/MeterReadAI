@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI%20Vision-YOLO11--seg%20%2B%20C3k2Star-007ACC?style=for-the-badge&logo=python&logoColor=white" alt="YOLO11" />
-  <img src="https://img.shields.io/badge/UI%20Design-Google%20Stitch%20(19%20Screens)-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Stitch" />
+  <img src="https://img.shields.io/badge/UI%20Design-Google%20Stitch%20(19%20Screens)-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Stitch" /> 
   <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20TypeScript%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20SQLAlchemy%202.0-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Performance-106.5%20FPS%20(Tesla%20T4)-brightgreen?style=for-the-badge&logo=nvidia&logoColor=white" alt="FPS" />
@@ -868,6 +868,5 @@ Import dashboard từ `grafana/dashboards/meterreadai.json` hoặc dùng các qu
 | AI Latency (p95) | `histogram_quantile(0.95, sum(rate(ai_inference_duration_seconds_bucket[5m])) by (le, stage))` |
 | AI Confidence (p95) | `histogram_quantile(0.95, sum(rate(ai_prediction_confidence_bucket[5m])) by (le, stage))` |
 | Predictions by Status | `sum by (status) (rate(ai_predictions_total[5m]))` |
-| Reading Confirmations | `sum by (result) (reading_confirmations_total)` |
 
 
