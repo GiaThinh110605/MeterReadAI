@@ -870,3 +870,58 @@ Import dashboard từ `grafana/dashboards/meterreadai.json` hoặc dùng các qu
 | Predictions by Status | `sum by (status) (rate(ai_predictions_total[5m]))` |
 
 
+
+---
+
+## 14. 🤖 LLM OCR Fine-tuning (GLM-OCR 0.9B & Qwen3-VL 2B)
+
+Để nâng cao độ chính xác OCR, dự án hỗ trợ fine-tune các LLM Vision-Language Model chuyên dụng cho OCR trên Kaggle.
+
+### 14.1 Hướng dẫn Training
+
+Xem chi tiết tại: [docs/LLM_OCR_TRAINING_GUIDE.md](docs/LLM_OCR_TRAINING_GUIDE.md)
+
+**Mô hình hỗ trợ:**
+- **GLM-OCR 0.9B** - [zai-org/GLM-OCR](https://github.com/zai-org/GLM-OCR)
+  - Tối ưu cho tài liệu phức tạp
+  - Training với LLaMA-Factory
+  - VRAM tối thiểu: 8GB (LoRA)
+
+- **Qwen3-VL 2B** - [Qwen/Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+  - Tối ưu cho UI, screenshot
+  - Training với Unsloth (2x nhanh hơn)
+  - VRAM tối thiểu: 12GB (LoRA)
+
+### 14.2 Kaggle Notebook
+
+Sử dụng notebook mẫu: [docs/kaggle_train_qwen3vl_ocr.ipynb](docs/kaggle_train_qwen3vl_ocr.ipynb)
+
+**Bước thực hiện:**
+1. Upload dataset MeterReadAI lên Kaggle Dataset
+2. Tạo Kaggle Notebook với GPU (T4/P100/V100)
+3. Clone notebook mẫu và adjust paths
+4. Run training
+5. Download fine-tuned model
+
+### 14.3 Tích hợp vào Backend
+
+Sau khi train xong, tích hợp model vào `backend/app/services/llm_ocr_service.py`:
+
+```python
+from app.services.llm_ocr_service import LLMOCRService
+
+# Switch giữa YOLO+CRNN và LLM OCR
+llm_service = LLMOCRService(model_type="qwen3vl")
+result = await llm_service.predict(image_file)
+```
+
+### 14.4 So sánh YOLO+CRNN vs LLM OCR
+
+| Tiêu chí | YOLO11-seg + CRNN | GLM-OCR 0.9B | Qwen3-VL 2B |
+|----------|------------------|--------------|-------------|
+| Architecture | 2-stage (detect + OCR) | End-to-end VLM | End-to-end VLM |
+| Parameters | ~10M | 0.9B | 2B |
+| Inference Time | ~0.1-0.3s | ~0.5-1s | ~0.5-1s |
+| Accuracy (digit) | ~95% | ~97%+ | ~97%+ |
+| Robustness | Cần fine-tune data riêng | Generalized well | Generalized well |
+| VRAM | ~2GB | ~4GB | ~6GB |
