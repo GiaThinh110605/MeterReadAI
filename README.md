@@ -384,13 +384,15 @@ Toàn bộ quá trình hiển thị tuân thủ quy chuẩn **Instance Segmentat
 #### 🎯 Bối cảnh Thực nghiệm & Động lực Data Augmentation:
 - **Hạn chế của bộ dữ liệu ban đầu:** Trong giai đoạn thử nghiệm đầu tiên, tập dữ liệu chỉ chứa các nhãn có độ dài cố định từ 5 đến 6 chữ số. Do không gian nhãn đơn điệu, mô hình dễ đạt chỉ số đánh giá rất cao trên tập kiểm thử hẹp nhưng thực chất bị phụ thuộc vào độ dài cố định (*length bias*) và kém khả năng tổng quát hóa khi gặp mặt đồng hồ có cấu hình khác ngoài hiện trường.
 - **Mở rộng dữ liệu & Data Augmentation:** Để mô hình học tổng quát hơn (*generalization*), nhóm đã tự thu thập ảnh đồng hồ nước thực tế tại Việt Nam, cắt lọc chính xác phần số và mở rộng tập gán nhãn với nhiều độ dài biến thiên linh hoạt từ **4 đến 8 chữ số** (`merge_recognition`). Đồng thời, các kỹ thuật tăng cường dữ liệu thực tế (biến dạng hình học, xoay góc nghiêng, nhiễu sáng, mờ bẩn bề mặt kính) được áp dụng để mô phỏng chính xác điều kiện làm việc của nhân viên ghi số.
-- **Tập kiểm thử độc lập sau Augmentation (`merge_recognition`):** Gồm **2,669 mẫu ảnh test** độc lập với nhãn đa dạng 4–8 chữ số. Cả 2 mô hình nhận diện ký tự cơ sở gồm **CRNN** (`models_baseline/crnn_after_aug`) và **Tesseract OCR fine-tuned LSTM** (`models_baseline/tesseract_after_aug`) đều được huấn luyện 200 epochs với cùng cấu hình siêu tham số và đánh giá theo chuẩn Levenshtein metrics.
+- **Tập kiểm thử độc lập sau Augmentation (`merge_recognition`):** Gồm **2,669 mẫu ảnh test** độc lập với nhãn đa dạng 4–8 chữ số. Hai bộ đọc được so sánh là **CRNN** (`models_baseline/crnn_after_aug`) và **Tesseract OCR** (`models_baseline/tesseract_after_aug`), đánh giá theo chuẩn Levenshtein metrics. Lượt tinh chỉnh LSTM của Tesseract bằng `tesstrain` **chưa hoàn tất** (bước `lstmtraining` không nạp được các tệp `.lstmf`, tệp `watermeter.traineddata` chỉ chứa unicharset/recoder), nên cột Tesseract là mô hình `eng` gốc của Tesseract 5 (OEM 1, PSM 7, chỉ nhận chữ số 0–9), chưa tinh chỉnh trên dữ liệu đồng hồ.
 
-#### 📊 Bảng so sánh chỉ số OCR Baseline sau Data Augmentation (Tập Test: 2,669 mẫu):
+> **Cập nhật 12/2026 (chỉnh sửa bài báo SSRC theo phản biện):** CRNN được huấn luyện lại sau khi sửa lỗi tính mất mát xác thực (trước đây chỉ tính trên batch cuối). Mất mát, SA và CER xác thực nay được tính trên toàn bộ tập xác thực; checkpoint được chọn theo SA xác thực, dừng sớm với patience 30. Checkpoint mới `models_baseline/crnn_after_aug/best_model.pth` (epoch 74) đạt **SA 89,96%, CER 3,71%, F1 ký tự 0,9668, tổng 530 phép sửa** trên 2.669 ảnh test; phiên Word-Wheel ban đầu đạt SA 95,96%, CER 0,98% (2.400 ảnh test). Bảng dưới giữ kết quả của checkpoint cũ để đối chiếu. Notebook và kết quả chi tiết nằm ở [`revision_experiments/`](revision_experiments).
+
+#### 📊 Bảng so sánh chỉ số OCR Baseline sau Data Augmentation (Tập Test: 2,669 mẫu; cột CRNN là checkpoint cũ):
 
 | Chỉ số Đánh giá | CRNN (`crnn_after_aug`) | Tesseract OCR (`tesseract_after_aug`) | Đánh giá & Chênh lệch |
 | :--- | :---: | :---: | :--- |
-| **Kiến trúc mô hình** | CNN + BiLSTM + CTC Loss | Tesseract 5 LSTM Engine (Fine-tuned 200 Epochs, PSM 7) | CRNN thiết kế chuyên biệt cho nhận diện chữ số thực tế |
+| **Kiến trúc mô hình** | CNN + BiLSTM + CTC Loss | Tesseract 5 LSTM Engine (mô hình `eng` chưa tinh chỉnh, OEM 1, PSM 7) | CRNN thiết kế chuyên biệt cho nhận diện chữ số thực tế |
 | **Số mẫu kiểm thử (Test Samples)** | **2,669** | **2,669** | Tập test thực tế nhãn đa dạng 4–8 chữ số |
 | **Sequence Accuracy** *(Toàn chuỗi đúng tuyệt đối)* | **87.94%** (0.8794) | **3.18%** (0.0318) | **CRNN vượt trội +84.76%** |
 | **Character Accuracy** *(Chính xác từng ký tự)* | **95.50%** (0.9550) | **19.89%** (0.1989) | **CRNN vượt trội +75.61%** |
@@ -403,7 +405,7 @@ Toàn bộ quá trình hiển thị tuân thủ quy chuẩn **Instance Segmentat
 
 #### 💡 Nhận định & Kết luận:
 1. **Khả năng tổng quát hóa của CRNN:** Khi dữ liệu được mở rộng nhãn biến thiên từ 4 đến 8 chữ số và chịu tác động của augmentation, CRNN vẫn duy trì độ chính xác ký tự ấn tượng **95.50%** và F1-score **95.86%**, với tỷ lệ lỗi CER chỉ **4.77%**. Điều này chứng minh mô hình đã học được đặc trưng ngữ cảnh chuỗi thay vì ghi nhớ độ dài cố định.
-2. **Hạn chế của Tesseract:** Dù được fine-tune LSTM 200 epochs theo đúng hướng dẫn chuẩn `tesstrain`, Tesseract chỉ đạt Sequence Accuracy **3.18%** và CER lên đến **82.80%**. Tesseract truyền thống được tối ưu cho tài liệu văn bản in phẳng, không thể thích ứng với phông chữ cơ học dập nổi trên bánh răng, viền số sát nhau và hiện tượng lóa sáng/đọng nước trên mặt đồng hồ.
+2. **Hạn chế của Tesseract:** Với mô hình `eng` chưa tinh chỉnh (lượt tinh chỉnh bằng `tesstrain` chưa hoàn tất), Tesseract chỉ đạt Sequence Accuracy **3.18%** và CER lên đến **82.80%**; kết luận so sánh chỉ áp dụng cho cấu hình này. Tesseract truyền thống được tối ưu cho tài liệu văn bản in phẳng, không thể thích ứng với phông chữ cơ học dập nổi trên bánh răng, viền số sát nhau và hiện tượng lóa sáng/đọng nước trên mặt đồng hồ.
 3. **Quyết định triển khai:** CRNN sau augmentation được tích hợp chính thức vào module AI Engine (`backend/app/services/ai_service.py`), kết hợp cùng mô hình phân đoạn YOLO11-seg để phục vụ tác nghiệp hiện trường thời gian thực.
 
 #### ⚡ So sánh Tốc độ Suy luận (Latency) giữa CRNN và Tesseract OCR:

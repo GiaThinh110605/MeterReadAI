@@ -24,6 +24,14 @@ class Settings(BaseSettings):
         str(REPO_ROOT / "models_baseline/crnn_after_aug/best_model.pth")
     )
     
+    # Quy ước chỉ số: chuỗi dài INTEGER + DECIMAL chữ số được tách phần thập phân (vd 00322032 -> 322.032)
+    METER_INTEGER_DIGITS: int = int(os.getenv("METER_INTEGER_DIGITS", "5"))
+    METER_DECIMAL_DIGITS: int = int(os.getenv("METER_DECIMAL_DIGITS", "3"))
+    # > 0: giải mã CTC ràng buộc đúng số ký tự này (vd 8 cho đồng hồ 5 + 3); 0: giải mã tự do như cũ
+    METER_FIXED_LENGTH: int = int(os.getenv("METER_FIXED_LENGTH", "0"))
+    # Lượng tiêu thụ vượt ngưỡng phải đi qua luồng chỉnh sửa có lý do
+    MAX_CONSUMPTION_PER_PERIOD_M3: float = float(os.getenv("MAX_CONSUMPTION_PER_PERIOD_M3", "200"))
+
     SECRET_KEY: str = os.getenv("SECRET_KEY", "waterflow-meterreadai-secret-key-2025")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     
